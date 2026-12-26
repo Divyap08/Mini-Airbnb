@@ -61,3 +61,39 @@ Think about our restaurant example:
 - res is what we send back to the customer.
 
 3-
+
+app.get("/testListing", async (req, res) => {
+
+    let sampleListing = new Listing({
+        title: "My Villa",
+        description: "By the beach",
+        price: 1200,
+        location: "Calln, Goa",
+        country: "India",
+    });
+
+    await sampleListing.save();
+
+    console.log("Sample saved");
+
+    res.send("Done testing");
+});
+
+
+How does this work?
+
+Let's understand the flow:
+1. User sends a request
+   User visits /testListing in the browser.
+
+2. Express matches the route
+   app.get("/testListing", ...) detects the GET request.
+
+3. Create a new document
+   new Listing({...}) creates a document using the Listing model.
+
+4. Save document in MongoDB
+   await sampleListing.save() saves the document in the database.
+   
+5. Send response
+   res.send("Done testing") sends a message back to the browser.

@@ -1,0 +1,63 @@
+1-
+const express = require("express");
+const app = express();
+
+function makeTea() {
+    return "Tea is ready!";
+}
+const myTea = makeTea();
+
+1. makeTea is a function.
+2. makeTea() calls the function.
+3. The function returns "Tea is ready!".
+4. myTea stores the returned value.
+
+The Express function creates an application and returns it. 
+We store that application in app.
+
+A factory function is simply a function that creates and returns objects. 
+We call that function whenever we need a new object.
+And in Express, express() creates an application object, which we store in the variable app.
+
+2-
+
+//Basic API 
+app.get("/", (req,res) => {
+    res.send("Hi,I am Root!");
+});
+
+- Customer = Client (browser or frontend)
+- Waiter = API
+- Kitchen = Backend (server)
+
+The API acts as a communication point between the frontend and backend.
+
+Remember, 
+app is our Express application object.
+.get() is a method that tells Express:
+"When someone sends a GET request to this particular URL, execute the code I provide."
+
+GET is an HTTP method.
+
+Some commonly used HTTP methods are:
+Method	Purpose
+GET	Retrieve data
+POST	Send/create data
+PUT	Update data
+PATCH	Partially update data
+DELETE	Delete data
+
+For example:
+- GET → Show all products.
+- POST → Add a new product.
+- PUT → Update a product.
+- DELETE → Delete a product.
+
+These are two objects provided by Express when a request matches your route.
+- req = Request
+- res = Response
+Think about our restaurant example:
+- req contains what the customer is asking for.
+- res is what we send back to the customer.
+
+3-

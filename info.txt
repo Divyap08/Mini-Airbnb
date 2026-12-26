@@ -97,3 +97,35 @@ Let's understand the flow:
    
 5. Send response
    res.send("Done testing") sends a message back to the browser.
+
+
+4-Nested Object in Mongoose Schema
+
+A nested object means **an object inside another object**.
+
+In our Airbnb project, `image` is a nested object containing two properties:
+
+javascript-
+image: {
+    filename: String,
+    url: String
+}
+
+- `filename` → Stores the name of the image.
+- `url` → Stores the online address of the image.
+
+**Why do we use it?**
+
+We use a nested object when we want to store multiple related properties together.
+
+Remember: We can access nested properties using dot notation.
+
+javascript-
+listing.image.filename
+listing.image.url
+
+- filename = Image name.
+- url = Image location.
+
+*filename is simply the name or identifier associated with an image.
+You can give different filenames to different images.

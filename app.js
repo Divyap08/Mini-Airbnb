@@ -34,6 +34,16 @@ app.get("/listings", async (req,res) => {
 
 });
 
+//4-New Route 
+
+//we are writing this route before show route bcz in show route we pass id  /listings/:id
+// like this app.js trying to find id in /listings/new
+//it is considering id=new 
+
+app.get("/listings/new", (req,res) => {
+    res.render("listings/new.ejs");
+});
+
 //3.2-Show Route
 app.get("/listings/:id", async (req,res) => {
 
@@ -42,6 +52,14 @@ app.get("/listings/:id", async (req,res) => {
     res.render("listings/show.ejs", {listing});
 
 });
+
+//4.2 - Create route
+app.post("/listings", async (req,res) => {
+    const newListing = new Listing(req.body.listing);
+    await newListing.save();
+    res.redirect("/listings");
+});
+
 
 //2-Testing API
 // app.get("/testListing", async (req,res) => {

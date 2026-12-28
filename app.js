@@ -23,6 +23,7 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({extended:true}));  //req mai aane wala data parse ho paye
 app.use(methodOverride("_method"));  
 app.engine("ejs",ejsMate); // includes ejs-mate
+app.use(express.static(path.join(__dirname, "/public"))); //for use static files
 
 
 //1-Basic API 

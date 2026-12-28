@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const Listing = require("./models/listing.js");  //require listing model
 const path = require("path");  //EJS setup
 const methodOverride = require("method-override"); //put request Update route
+const ejsMate = require("ejs-mate");  //EJS-mate for create templates/layouts
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/airbnb";
 main()
@@ -21,6 +22,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({extended:true}));  //req mai aane wala data parse ho paye
 app.use(methodOverride("_method"));  
+app.engine("ejs",ejsMate); // includes ejs-mate
 
 
 //1-Basic API 

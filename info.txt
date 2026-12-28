@@ -384,3 +384,46 @@ When you pass an ordinary object as the update data, Mongoose treats its fields 
 
 $set is a MongoDB update operator used to change the value of specific fields in an existing document without replacing the entire document.
 When we pass a normal object to Mongoose's findByIdAndUpdate(), Mongoose automatically treats its fields as $set updates.
+
+
+
+7- EJS-mate 
+
+- boilerplate.ejs is a common layout file used by multiple EJS pages.
+- <%- body %> inserts the individual page's content into the layout.
+- layout("/layouts/boilerplate") tells EJS-Mate to use the boilerplate layout for the current page.
+- EJS-Mate helps us reuse the same HTML structure across different pages
+
+
+In your boilerplate.ejs:
+<body>
+    <h1>Mini Airbnb</h1>
+
+    <div class="container">
+        <%- body %>
+    </div>
+</body>
+
+What is common?
+
+Everything written directly in the boilerplate is common to all pages that use this layout.
+
+For example:
+- <h1>Mini Airbnb</h1> will appear on index.ejs, show.ejs, and new.ejs.
+- <%- body %> is a placeholder. It is replaced with the individual page's content.
+Example:
+
+Suppose:
+- index.ejs contains "All Listings".
+- show.ejs contains "Listing Details".
+- new.ejs contains "Create New Listing".
+
+The final pages will look like this:
+index.ejs output
+
+Mini Airbnb
+All Listings
+
+-->
+The boilerplate file contains common HTML structure shared by multiple pages.
+The <%- body %> placeholder is replaced with the individual content of the page (index, show, new, etc.) using EJS-Mate.

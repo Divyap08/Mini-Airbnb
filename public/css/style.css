@@ -1,20 +1,58 @@
 body {
-    background-color: #713B4B;
+    background-color: #FAF5F0;
+    color: #49352D;
+}
+button {
+    background-color: #49352D;
+    color: #FFFFFF;
 }
 
 /* FOR Navbar */
 
 .navbar{
+    background-color: #49352D;
     height: 5rem;
 }
-
-.fa-compass{
-  color: #faf6f7;
-  font-size: 3rem;
+.navbar-brand {
+    color: #FFFFFF;
+    font-size: 38px;
 }
 
-.navlink{
-    color:white;
-    font-size: larger;
-    font-weight:bolder;
+.navbar-nav .navlink{
+    color: #FFFFFF;
+}
+.navbar-nav .navlink:hover{
+    color: #D9B8A7;
+}
+
+/* FOR Footer */
+
+.f-info {
+    height: 6rem;
+    display: flex;
+    text-align: center;
+    background-color: #35251f;
+    color: #FAF5F0;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space evenly;
+}
+.f-info-links, .f-info-socials, .f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 0.8rem;
+}
+.f-info-links a {
+     text-decoration: none;
+     color: #FAF5F0;
+}
+.f-info-links a:hover {
+     text-decoration: underline;
+     color: #A66B52;
 }

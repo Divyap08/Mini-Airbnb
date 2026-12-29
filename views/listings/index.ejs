@@ -11,11 +11,52 @@
       <button>Add New Listing</button>
     </form> -->
 
-    <ul>
-        <% for(let listing of allListings){ %>
+    
+<!-- This is for cards -->
+    
 
-            <li> <a href="/listings/<%= listing._id %>"> <%=  listing.title %> </a> </li>
+<div class="listings-container">
 
-        <% } %>
-    </ul>
+    <% for(let listing of allListings){ %>
+         
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+
+         <div class="card">
+
+            <img src="<%= listing.image.url %>"
+                 class="card-img-top"
+                 alt="Listing Image">
+
+            <div class="card-img-overlay"></div>     
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    <%= listing.title %>
+                </h5>
+
+                <p class="card-text">
+                    &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+                </p>
+
+            </div>
+
+         </div>
+
+        </a>
+
+    <% } %>
+
+</div>
+
+
+        
+
+
+
+
+    <!-- remove this bcz we made cards >
+
+
+
 </body>

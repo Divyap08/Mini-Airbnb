@@ -117,3 +117,18 @@ button {
     background-color: lightgrey !important;
     color: #222222;
 }
+
+/* for show page */
+
+.show-img {
+    height: 30vh;
+}
+
+.show-btn {
+    display: flex;
+}
+
+.del {
+    background-color: #9f7767;
+}
+

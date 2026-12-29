@@ -1,7 +1,14 @@
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     background-color: #FAF5F0;
     color: #49352D;
     font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.container {
+    flex: 1;
 }
 button {
     background-color: #49352D;
@@ -97,4 +104,16 @@ button {
 .card-img-overlay:hover {
     opacity: 0.2;
     background-color: whitesmoke;
+}
+
+
+/* for add new listing page */
+
+.form-label {
+    color: #705145;
+}
+
+.form-control {
+    background-color: lightgrey !important;
+    color: #222222;
 }

@@ -427,3 +427,23 @@ All Listings
 -->
 The boilerplate file contains common HTML structure shared by multiple pages.
 The <%- body %> placeholder is replaced with the individual content of the page (index, show, new, etc.) using EJS-Mate.
+
+
+
+
+
+
+--Note--
+
+
+Client-Side Validation:
+- Runs in the browser.
+- Checks required fields before form submission.
+- Displays valid and invalid feedback.
+- Prevents submission when fields are invalid.
+
+Server-Side Validation:
+- Runs on the backend/server.
+- Checks incoming data before saving it to MongoDB.
+- Protects your application even if browser-side validation is bypassed.
+Important: Client-side validation improves the user experience, but server-side validation is also necessary for proper security and data integrity.

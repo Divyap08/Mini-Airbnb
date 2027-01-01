@@ -5,6 +5,7 @@ const Listing = require("./models/listing.js");  //require listing model
 const path = require("path");  //EJS setup
 const methodOverride = require("method-override"); //put request Update route
 const ejsMate = require("ejs-mate");  //EJS-mate for create templates/layouts
+const wrapAsync = require("./utils/wrapAsync.js");  //Import wrapAsync utility function
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/airbnb";
 main()
@@ -59,11 +60,15 @@ app.get("/listings/:id", async (req,res) => {
 });
 
 //4.2 - Create route
-app.post("/listings", async (req,res) => {
-    const newListing = new Listing(req.body.listing);
-    await newListing.save();
-    res.redirect("/listings");
-});
+// Wrap the async route handler with wrapAsync to handle errors automatically
+
+app.post("/listings", wrapAsync(async (req,res,next) => {
+    
+        const newListing = new Listing(req.body.listing);
+        await newListing.save();
+        res.redirect("/listings");
+    
+})  );
 
 //5-Edit Route
 app.get("/listings/:id/edit", async (req,res) => {
@@ -106,6 +111,12 @@ app.delete("/listings/:id", async (req,res) => {
 //     res.send("Done testing");
 // });
 
+
+//Middleware for Handling Async errors
+
+app.use((err, req, res, next) => {
+    res.send("SOMETHING WENT WRONG!!");
+});
 
 
 

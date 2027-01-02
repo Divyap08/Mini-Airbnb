@@ -1,3 +1,4 @@
+// ---Custom wrapAsync---
 // Utility function to handle errors in asynchronous route handlers.
 // It catches rejected promises and passes the error to Express's next() middleware.
 

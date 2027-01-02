@@ -447,3 +447,32 @@ Server-Side Validation:
 - Checks incoming data before saving it to MongoDB.
 - Protects your application even if browser-side validation is bypassed.
 Important: Client-side validation improves the user experience, but server-side validation is also necessary for proper security and data integrity.
+
+
+//--- 18th commit = Wrong Path request ---//
+
+
+
+app.all("*", (req, res, next) => {
+    next(new ExpressError(404, "Page Not Found"));
+});
+
+In newer versions of Express (Express 5), the old wildcard syntax "*" is no longer supported.
+
+Replace:
+app.all("*", (req, res, next) => {
+    next(new ExpressError(404, "Page Not Found"));
+});
+
+With:
+app.all("/{*splat}", (req, res, next) => {
+    next(new ExpressError(404, "Page Not Found"));
+});
+
+What does /{*splat} mean?
+- / means the root path.
+- {*splat} matches any remaining path, including nested paths.
+- splat is the name given to the wildcard parameter.
+
+Wildcard parameter: A parameter that matches any remaining part of a URL.
+In Express 5, wildcard parameters must have a name, such as *splat.
